@@ -46,7 +46,7 @@ In tleng2 ECS it's basically a `@dataclass`.
 Example code:
 ```python3
 @component
-class Transform
+class Transform:
     x: float
     y: float
     w: int
