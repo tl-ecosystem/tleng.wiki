@@ -1,10 +1,10 @@
-Tleng2 has a standalone implementation of ECS.
+Tleng2 has a standalone implementation of the ECS (Entity Component System) architecture.
 
 ```python
 from tleng2.ecs import *
 ```
 
-Tleng2 ECS documentation:
+Tleng2.ECS documentation:
 
 ## World
 You need to create a world to do anything using the ECS functionality. 
@@ -24,7 +24,7 @@ Example code:
 entity = world.spawn()
 ```
 
-- ### `world.despawn(entity, immediate:bool=False) -> None`
+- ### `world.despawn(entity, immediate: bool=False) -> None`
 Entities in the world just get moved into a list for future deletion.
 
 Example code:
@@ -41,11 +41,11 @@ world.despawn(entity, immediate=True)
 
 ## Components 
 - ### `@component` 
-In tleng2 ECS it's basically a `@dataclass`.
+In TLeng2.ECS it's basically a `@dataclass`.
 
 Example code:
 ```python3
-@component
+@component # == @dataclass
 class Transform:
     x: float
     y: float
@@ -57,7 +57,7 @@ class Transform:
 ## Systems
 
 - ### `System`
-To create a system, you must create a class and inherit from the `System` class:
+To create a `system`, you must create a class and inherit from the `System` class:
 ```python3
 class Movement(System):
     def update(self):
