@@ -1,10 +1,19 @@
-Tleng2 has a standalone implementation of the ECS (Entity Component System) architecture.
+# Tleng2.ECS documentation:
+## What is the ECS architecture:
+
+An ECS architecture, standing for Entity Component System, is a solution that aims to separate data from the logic. Hence the naming scheme, the separated data are the Components, the logic is the Systems and the Components can be grouped together to form an Entity. If an ECS architecture is done correctly there is a performance increase and most important cleaner and easier to understand code.
+
+
+## Tleng2 has a standalone implementation of the ECS (Entity Component System) architecture.
+
+There are two ways to import the Tleng2.ECS into your project, either explicitly or implicitly. If you do it implicitly, you need to type ECS in front of every function or class that is documented here.
 
 ```python
 from tleng2.ecs import *
+# or
+from tleng2 import * 
 ```
 
-Tleng2.ECS documentation:
 
 ## World
 You need to create a world to do anything using the ECS functionality. 
@@ -18,49 +27,122 @@ world = tleng2.World()
 ## Entities
 Entities are basic `int` values (you can think of them as Ids).
 
-- ### `world.spawn(*components) -> None`
-Example code:
-```python3
-entity = world.spawn()
-```
+- ### world.spawn()
+   `world.spawn(*components) -> int`
 
-- ### `world.despawn(entity, immediate: bool=False) -> None`
-Entities in the world just get moved into a list for future deletion.
+   Spawns an Entity with the Components that you pass, then it return the Id of the Component.
 
-Example code:
-```python3
-world.despawn(entity)
-```
+   Example code:
+   ```python3
+   entity = world.spawn(
+       Transform(),
+       Image(),
+   )
+   ```
 
-With the immediate set to true you can.
+- ### world.despawn()
+   `world.despawn(entity, immediate: bool=False) -> None`
 
-Example code:
-```python3
-world.despawn(entity, immediate=True)
-```
+   To despawn an Entity you need to pass the Id of an entity. Entities in the world just get moved into a list for future deletion.
+
+   Example code:
+   ```python3
+   world.despawn(entity)
+   ```
+
+   With the immediate set to true you can immediately despawn entities.
+
+   Example code:
+   ```python3
+   world.despawn(entity, immediate=True)
+   ```
 
 ## Components 
-- ### `@component` 
-In TLeng2.ECS it's basically a `@dataclass`.
+- ### @ecs.component 
+   In TLeng2.ECS it's basically a `@dataclass`.
 
-Example code:
-```python3
-@component # == @dataclass
-class Transform:
-    x: float
-    y: float
-    w: int
-    h: int
-    rot: float
-```
+   It just stores information.
+
+   Example code:
+   ```python3
+   @component # == @dataclass
+   class Transform:
+       x: float
+       y: float
+       w: int
+       h: int
+       rot: float
+   ```
 
 ## Systems
 
-- ### `System`
-To create a `system`, you must create a class and inherit from the `System` class:
-```python3
-class Movement(System):
-    def update(self):
-        ...
-```
+- ### System()
+   To create a `system`, you must create a class and inherit from the `System` class. You can query 1 or more components with self.world.query():
+
+   Example Code:
+   ```python3
+   class Movement(System):
+       def update(self):
+           components = self.world.query(
+               Transform
+           )
+           for entity, (transform) in components:
+               # do something to the transform component of every entity
+   ```
     
+## Schedule
+
+- ### Schedule()
+   It creates an Object of type Schedule, it stores the Systems into a list in an sorted array according to the priority of each system.
+   
+   Example Code:
+   ```python3
+   schedule = Schedule()
+   ```
+
+   - ### Schedule.add_systems()
+      `add_systems(self, *systems) -> None`
+      
+      You can add as many systems as you want, they are later sorted according to the priority of each system.
+
+      Example Code:
+      ```python3
+      schedule.add_systems(
+          AnimationSystem(5),
+          EnemySystem(),
+          MovementSystem(2),
+          LightSystem(),
+      )
+      ```
+      Output of the systems: `[AnimationSystem, MovementSystem, EnemySystem, LightSystem]`
+
+- ### Query
+The query keyword is usually called inside the system to query all the components for them to be processed.
+   - ### world.query()
+      `query(self, *component_types: Component, has: tuple[Component] = (), without: tuple[Component] = ()) -> Iterable[tuple[int,list[Component]]]:`
+
+      It queries components the list of components_types that are found in entities. 
+
+      If you also want an entity to have an additional component but you don't want to query it, use `has = [Alive]`
+
+      If you want an entity to not have a certain component, use `without = [Dead]`
+
+      Example code:
+      ```python3
+      self.world.query(
+          Transform,
+          Animation,
+          has = [Alive],
+          without = [Dead]
+      )
+      ```
+   - ### world.fast_query()
+      `fast_query(self, *component_types: Component,) -> Iterable[tuple[int, list[Component]]]:`
+
+      It queries only components the list of components_types that are found in entities. It's a stripped down version of `world.query()`.
+
+   - ### world.single_fast_query()
+      `single_fast_query(self, component_type: Component) -> Iterable[tuple[int, Component]]:`
+
+      It queries only one component that is found in entities. It's a stripped down version of `world.fast_query()`.
+
