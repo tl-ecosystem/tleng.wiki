@@ -34,7 +34,7 @@ touch main.py
 your_preferred_editor main.py
 ```
 
-Import `tleng2` and start developing games!
+Import `tleng2` and start developing games !
 
 The suggested file structure in `tleng` is this:
 ```
@@ -97,7 +97,7 @@ Explanation:
     ```bash
     $ sudo 'your-package-manager' install pygame3-'your-package'
     ```
-- Start creating games !
+- And start developing games !
 
 ## Setting up from package
 - Create a directory that is going to host your game files:
@@ -137,7 +137,7 @@ Explanation:
    your_preferred_editor main.py
    ```
 
-- An start developing games!
+- And start developing games !
 
 ## Preferred file structure
 The suggested file structure in `tleng` is this:
