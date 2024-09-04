@@ -1,6 +1,13 @@
-## Quick setup:
+## Quick setup
 
 It is recommended that everytime you create a game in `Tleng` you create a `Virtual Enviroment`. That is to resolve any conflicts that might arise from namespaces and more (`Tleng` uses `Pygame-CE` which conflicts with `Pygame`).
+
+Before creating a venv let's create a directory that is going to host your game files:
+
+```bash
+mkdir my_game_name
+cd my_game_name
+```
 
 Here is how to create a `virtual enviroment`:
 
@@ -18,13 +25,6 @@ Now install the `TLeng` game engine with `pip`:
 
 ```bash
 pip install tleng
-```
-
-Create a directory that is going to host your game files:
-
-```bash
-mkdir my_game_name
-cd my_game_name
 ```
 
 After that you can create a `main.py` file:
@@ -61,7 +61,7 @@ Explanation:
 
 (*) If you want to make modifications to the game eninge, then it's recommended that you import all the game engines files into your src folder. 
 
-## Setting Up from source:
+## Setting up from source
 
 - Create your game directory which will host the game scripts and assets. And clone the Tleng Game engine repository locally
     ``` bash
@@ -99,7 +99,7 @@ Explanation:
     ```
 - Start creating games !
 
-## Setting up from package: 
+## Setting up from package
 - Create a directory that is going to host your game files:
    ```bash
    mkdir my_game_name
@@ -129,7 +129,7 @@ Explanation:
 
 - An start developing games!
 
-## Preferred file structure:
+## Preferred file structure
 The suggested file structure in `tleng` is this:
 ```
 app_name/
