@@ -116,7 +116,7 @@ Entities are basic `int` values (you can think of them as Ids).
       ```
       Output of the systems: `[AnimationSystem, MovementSystem, EnemySystem, LightSystem]`
 
-- ### Query
+## Query
 The query keyword is usually called inside the system to query all the components for them to be processed.
    - ### world.query()
       `query(self, *component_types: Component, has: tuple[Component] = (), without: tuple[Component] = ()) -> Iterable[tuple[int,list[Component]]]:`
