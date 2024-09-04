@@ -1,5 +1,67 @@
 ## Welcome to the TLeng2 wiki!
 
+### Quick setup of the engine:
+It is recommended that everytime you create a game in `Tleng` you create a `Virtual Enviroment`. That is to resolve any conflicts that might arise from namespaces and more (`Tleng` uses `Pygame-CE` which conflicts with `Pygame`).
+
+Here is how to create a `virtual enviroment`:
+
+```bash
+python -m venv name_of_your_virtual_enviroment
+```
+
+Then you want to activate the `virtual enviroment`:
+
+```bash
+source venv/bin/activate
+```
+
+Now install the `TLeng` game engine with `pip`:
+
+```bash
+pip install tleng
+```
+
+Create a directory that is going to host your game files:
+
+```bash
+mkdir my_game_name
+cd my_game_name
+```
+
+After that you can create a `main.py` file:
+
+```bash
+touch main.py
+your_preferred_editor main.py
+```
+
+Import `tleng2` and start developing games!
+
+The suggested file structure in `tleng` is this:
+```
+app_name/
+ |- assets/
+ |  |- images/ ...
+ |  |- sound/ ...
+ |  |- fonts/ ...
+ |
+ |- src/
+ |  |- tleng2/ ... (*)
+ |  |- menu.py
+ |  |- settings.py
+ |  |- level.py
+ |  |- ai_movement.py
+ |
+ |- main.py
+```
+
+Explanation:
+- An `assets` directory that you can structure as you wish, the structure sgoen in the example is not definitive.
+- A `src` directory that contains all the source files of the game, sctipts, scenes etc.
+- The `main.py` file exists to setup the entirity of the game at startup. It links all the scenes, specifys the plugins used and more.
+
+(*) If you want to make modifications to the game eninge, then it's recommended that you import all the game engines files into your src folder. 
+
 ### Background:
 As any other developer, the process of learning things, if done right, is the most rewarding and fun experience any developer could have. For me is this project. It was fascinating for me how game works, and all the complex background processes that they had to give you the end example which can run hundreds of times in one second. So I started with one goal in mind, just learn the fundamentals and all the low level  stuff that I possibly can (there limitations to the low level mentioned due to python). This project started in the summer of 2022 and is still being developed.
 
