@@ -121,6 +121,16 @@ Explanation:
    pip install tleng
    ```
 
+   You can also download from the attached packages in the releases by doing:
+   ```bash
+   $ pip install tleng-x.y.z.(dev/alpha/beta).tar.gz
+   ```
+   or:
+   ```bash
+   $ pip install tleng-x.y.z.(dev/alpha/beta)-py3-none-any.whl
+   ```
+
+
 - After that you can create a `main.py` file:
    ```bash
    touch main.py
