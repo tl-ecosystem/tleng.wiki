@@ -1,4 +1,4 @@
-# :warning: Warning `tleng2` is still under development. Big and breaking changes are coming.
+> :warning: Warning `tleng2` is still under development. Big and breaking changes are coming.
 
 ## Quick setup of the engine:
 It is recommended that everytime you create a game in `Tleng` you create a `Virtual Enviroment`. That is to resolve any conflicts that might arise from namespaces and more (`Tleng` uses `Pygame-CE` which conflicts with `Pygame`).
