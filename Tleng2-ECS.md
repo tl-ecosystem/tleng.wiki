@@ -1,4 +1,3 @@
-# Tleng2.ECS documentation:
 ## What is the ECS architecture:
 
 An ECS architecture, standing for Entity Component System, is a solution that aims to separate data from the logic. Hence the naming scheme, the separated data are the Components, the logic is the Systems and the Components can be grouped together to form an Entity. If an ECS architecture is done correctly there is a performance increase and most important cleaner and easier to understand code.
