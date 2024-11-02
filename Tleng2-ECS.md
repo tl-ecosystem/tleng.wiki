@@ -60,9 +60,8 @@ Entities are basic `int` values (you can think of them as Ids).
 - ### @ecs.component 
    In TLeng2.ECS it's basically a `@dataclass`.
 
-   It just stores information.
+   It stores data.
 
-   Example code:
    ```python3
    @component # == @dataclass
    class Transform:
@@ -78,23 +77,37 @@ Entities are basic `int` values (you can think of them as Ids).
 - ### System()
    To create a `system`, you must create a class and inherit from the `System` class. You can query 1 or more components with self.world.query():
 
-   Example Code:
    ```python3
    class Movement(System):
+       ...
+   ```
+   Every time you create a System you must specify what parameters it's going to use as annotated arguments in the parameters method:
+
+   ```python3
+   class Movement(System):
+       def parameters(self, world: World) -> None:
+           self.world = world
+   ```
+
+   To implement it's behavior you must populate the `update()` method:
+
+   ```python3
+   class Movement(System):
+       def parameters(self, world: World) -> None:
+           self.world = world
+
        def update(self):
-           components = self.world.query(
+           components = self.world.fast_single_query(
                Transform
            )
-           for entity, (transform) in components:
+           for entity, transform in components:
                # do something to the transform component of every entity
    ```
-    
+
 ## Schedule
 
 - ### Schedule()
    It creates an Object of type Schedule, it stores the Systems into a list in an sorted array according to the priority of each system.
-   
-   Example Code:
    ```python3
    schedule = Schedule()
    ```
@@ -103,17 +116,30 @@ Entities are basic `int` values (you can think of them as Ids).
       `add_systems(self, *systems) -> None`
       
       You can add as many systems as you want, they are later sorted according to the priority of each system.
-
-      Example Code:
       ```python3
       schedule.add_systems(
-          AnimationSystem(5),
           EnemySystem(),
+          AnimationSystem(5),
           MovementSystem(2),
           LightSystem(),
       )
       ```
-      Output of the systems: `[AnimationSystem, MovementSystem, EnemySystem, LightSystem]`
+      Output of the schedule order: `[AnimationSystem, MovementSystem, EnemySystem, LightSystem]`
+
+   - ### Schedule.init()
+      `init(self, parameters: dict[type, _Any]) -> None:`
+      It initializes every system parameters method with the parameters passed as an argument in the `init` method.
+
+      Example Parameters
+      ```python3
+      params = {
+          World: World(),
+          Events: Events(),
+          GlobalProperties: GlobalProperties(),
+               
+      }
+      ```
+
 
 ## Query
 The query keyword is usually called inside the system to query all the components for them to be processed.
@@ -135,13 +161,31 @@ The query keyword is usually called inside the system to query all the component
           without = [Dead]
       )
       ```
+      Best suited when you need to find multiple components.
+
    - ### world.fast_query()
       `fast_query(self, *component_types: Component,) -> Iterable[tuple[int, list[Component]]]:`
 
       It queries only components the list of components_types that are found in entities. It's a stripped down version of `world.query()`.
+
+      Example code:
+      ```python3
+      self.world.query(
+          Transform,
+          Animation,
+      )
+      ```
+
+      Best suited when you need to find multiple components.
 
    - ### world.single_fast_query()
       `single_fast_query(self, component_type: Component) -> Iterable[tuple[int, Component]]:`
 
       It queries only one component that is found in entities. It's a stripped down version of `world.fast_query()`.
 
+      Best suited when you need to find one component.
+
+      Example code:
+      ```python3
+      self.world.query(Transform)
+      ```
