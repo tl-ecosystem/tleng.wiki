@@ -54,12 +54,14 @@ app_name/
  |- main.py
 ```
 
+> (*) If you want to make modifications to the game eninge, then it's recommended that you import all the game engines files into your src folder. 
+
 Explanation:
 - An `assets` directory that you can structure as you wish, the structure sgoen in the example is not definitive.
 - A `src` directory that contains all the source files of the game, sctipts, scenes etc.
 - The `main.py` file exists to setup the entirity of the game at startup. It links all the scenes, specifys the plugins used and more.
 
-(*) If you want to make modifications to the game eninge, then it's recommended that you import all the game engines files into your src folder. 
+After you are done with the setup you can start with [this](https://github.com/tl-ecosystem/tleng/wiki/Engine-Starter-Tutorial) tutorial!
 
 ## Setting up from source
 
@@ -98,6 +100,8 @@ Explanation:
     $ sudo 'your-package-manager' install pygame3-'your-package'
     ```
 - And start developing games !
+
+After you are done with the setup you can start with [this](https://github.com/tl-ecosystem/tleng/wiki/Engine-Starter-Tutorial) tutorial!
 
 ## Setting up from package
 - Create a directory that is going to host your game files:
@@ -139,6 +143,8 @@ Explanation:
 
 - And start developing games !
 
+After you are done with the setup you can start with [this](https://github.com/tl-ecosystem/tleng/wiki/Engine-Starter-Tutorial) tutorial!
+
 ## Preferred file structure
 The suggested file structure in `tleng` is this:
 ```
@@ -158,9 +164,9 @@ app_name/
  |- main.py
 ```
 
+> (*) If you want to make modifications to the game eninge, then it's recommended that you import all the game engines files into your src folder. 
+
 Explanation:
 - An `assets` directory that you can structure as you wish, the structure sgoen in the example is not definitive.
 - A `src` directory that contains all the source files of the game, sctipts, scenes etc.
-- The `main.py` file exists to setup the entirity of the game at startup. It links all the scenes, specifys the plugins used and more.
-
-(*) If you want to make modifications to the game eninge, then it's recommended that you import all the game engines files into your src folder. 
+- The `main.py` file exists to setup the entirity of the game at startup. It links all the scenes, specifys the plugins used and more. 
