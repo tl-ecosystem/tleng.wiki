@@ -189,3 +189,118 @@ The query keyword is usually called inside the system to query all the component
       ```python3
       self.world.query(Transform)
       ```
+
+## Scenes
+   - ### SceneComp
+      `SceneComp(world: World, scheduler: Schedule)`
+      In tleng2 when you create a scene you are creating a component that has a `World` object and a `Schecule` object:
+   
+      Example Code:
+      ```python
+      menu_scene = ScenesComp(
+          world,
+          schedule
+      )
+      ```
+
+## App
+Where the engine runs and handles the scenes in the game.
+
+To initialize `App()`:
+```python
+game = App()
+```
+   - ### App.use_plugins()
+      `App.use_plugins(*plugins: _Callable[[_Any],None]) -> None`
+      
+      You tell the `app` what plugins you want to use. To use the tleng2 engine you must use it's plugin named `tleng_base_plugin`.
+
+      Learn how to create tleng2 plugins [here](https://github.com/tl-ecosystem/tleng/wiki/Tleng2-How-to-Create-plugins)
+   
+      Example Code:
+      ```python
+      game.use_plugins(
+          tleng_base_plugin,
+          # any other plugin that you want to use
+      )
+      ```
+    
+   - ### App.load_scenes()
+       `App.load_scenes(start_with: str, **scenes: SceneComp) -> None`
+       
+       Load the `scenes` that the game will use. The scenes are loaded inside the app's `ScenesManager`.
+
+       The `start_with` argument is the name of the `scene` that you want the game to start with. The names of the scenes are given when calling this method. Don't forget that the `menu_scene` scenes are all `SceneComp` components!
+
+       Example Code:
+       ```python
+       game.load_scenes(
+           start_with = 'menu',
+           menu = menu_scene,
+           settings = settings_scene,
+           levels = levels_scene
+       )
+       ```
+
+   - ### App.add_systems()
+       `App.add_systems(**systems: Any) -> None`
+
+       Used for plugins.
+
+       You can add default systems to the whole app (every scene registered in app). An example could be that you can say `add_systems(Renderer)` and the `Renderer` will be added to every `Schedule` of every `SceneComp` registered in `App`.
+
+       Example Code:
+       ```python
+       game.add_systems('Renderer',
+           Renderer(-1),
+           SpriteStacker(),
+           Animations()
+       )
+       ```
+
+   - ### App.add_properties()
+       `App.add_properties(*properties: Any) -> None`
+
+       Used for plugins.
+
+       `Properties` in the `app` work exactly like the `Resources` of a `World`, the differences are the scope of these `components`. The scope of `Resources` is only to the World that they are registered in, while the scope of `Properties` is to every `SceneComp` registered in the `App`.
+
+       Example Code:
+       ```python
+       game.add_properties(
+           FpsComp(2000),
+           GameState('running'),
+       )
+       ```
+
+   - ### App.register_events()
+       `App.register_events( *events_types: type) -> None`
+       
+       Used in plugins.
+
+       Registers the Events that are going to be used in the `App` inside `Properties`
+
+       Example Code:
+       ```python
+       app.register_events(
+           *default_events_bundle(),
+           CollisionEvent,
+       )
+       ```
+
+   - ### App.injection_parameters()
+       `App.injection_parameters(*parameters: Any) -> None`
+
+       Used in plugins.
+
+       What parameters should the `App` be able to inject to the parameters method of the `Systems`. Parameters should not be types!
+
+       ```python
+       app.injection_parameters(
+           app.world,
+           app.properties,
+           app.scenes_manager,
+           events
+       )
+       ```
+
