@@ -1,7 +1,9 @@
 # First Script!
 I hope before you came here you read through the setup tutorial and also read the file structure of the engine, as that is what I will be using in my code examples here as well.
 
-Every `tleng2` project have their main.py file that initializes the `App` object in which we specify which scenes we want to run, what scene should the game begin with, what plugins the game has. Due to the different implementation that the game engine had before switching to `ECS`, there are still some functions that play a critical role on how you initialize your game.
+Every `tleng2` project has it's own main.py file that initializes the `App` object in which we declare which scenes we want to run, what scene the game will begin with, what plugins the game has. 
+
+Due to the different implementation that the game engine had before switching to `ECS`, there are still some functions that play a critical role on how you initialize your game (don't worry though, they are planned to be removed).
 
 ## Imports!
 Let's assume that we have a scene in a file named `menu.py` and another scene in the file named `game.py` (these files are in the `./src` directory)
