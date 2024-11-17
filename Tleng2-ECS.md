@@ -170,7 +170,7 @@ The query keyword is usually called inside the system to query all the component
 
       Example code:
       ```python3
-      self.world.query(
+      self.world.fast_query(
           Transform,
           Animation,
       )
@@ -187,7 +187,7 @@ The query keyword is usually called inside the system to query all the component
 
       Example code:
       ```python3
-      self.world.query(Transform)
+      self.world.single_fast_query(Transform)
       ```
 
 ## Scenes
